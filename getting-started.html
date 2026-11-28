@@ -70,178 +70,26 @@
         <article class="article">
           <div class="eyebrow">Guide</div>
           <h1>Getting started</h1>
-          <p class="lede">Four steps to your first live transaction: register, check your KYC scopes, generate your API
+          <p class="lede">Three steps to your first live transaction: get onboarded as a partner, generate your API
             key pair, and sign your first write request.</p>
 
-          <h2 id="step-1-register">Step 1 &mdash; Register as a partner</h2>
-          <p>Self-register with your business and representative contact details. You can register via the API or
-            directly on the web platform at <a href="https://billpadi.com"
-              target="_blank"><strong>billpadi.com</strong></a>. This is a public endpoint &mdash; no API key is
-            required yet. Your partner account is activated immediately upon registration &mdash; there is no waiting
-            period.</p>
+          <h2 id="step-1-register">Step 1 &mdash; Get access as a partner</h2>
+          <p>Partner access on Billpadi is <strong>invite-only</strong>. To become a partner, please contact the
+            Billpadi team directly at <a href="https://billpadi.com"
+              target="_blank"><strong>billpadi.com</strong></a>. Once your account is approved and activated, you will
+            receive your login credentials and can proceed to generate your API key pair.</p>
 
-          <div class="endpoint">
-            <p class="endpoint-title">Register a partner account</p>
-            <div class="endpoint-row">
-              <span class="method method-post">POST</span>
-              <span class="path">/partner/auth/register</span>
-            </div>
-            <div class="badges"><span class="badge req-public">Public</span></div>
-          </div>
-
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Field</th>
-                  <th>Type</th>
-                  <th>Required</th>
-                  <th>Notes</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>firstname</td>
-                  <td>string</td>
-                  <td><span class="req-yes">required</span></td>
-                  <td>2&ndash;50 characters</td>
-                </tr>
-                <tr>
-                  <td>lastname</td>
-                  <td>string</td>
-                  <td><span class="req-yes">required</span></td>
-                  <td>2&ndash;50 characters</td>
-                </tr>
-                <tr>
-                  <td>email</td>
-                  <td>string</td>
-                  <td><span class="req-yes">required</span></td>
-                  <td>Valid email address, used for login</td>
-                </tr>
-                <tr>
-                  <td>password</td>
-                  <td>string</td>
-                  <td><span class="req-yes">required</span></td>
-                  <td>8&ndash;128 chars. Must include uppercase, lowercase, number, and symbol
-                    (<code>@$!%*?&amp;</code>)</td>
-                </tr>
-                <tr>
-                  <td>phone</td>
-                  <td>string</td>
-                  <td><span class="req-yes">required</span></td>
-                  <td>10&ndash;20 characters, e.g. <code>+2348012345678</code></td>
-                </tr>
-                <tr>
-                  <td>companyName</td>
-                  <td>string</td>
-                  <td><span class="req-yes">required</span></td>
-                  <td>2&ndash;100 characters</td>
-                </tr>
-                <tr>
-                  <td>contactPerson</td>
-                  <td>string</td>
-                  <td><span class="req-yes">required</span></td>
-                  <td>2&ndash;100 characters</td>
-                </tr>
-                <tr>
-                  <td>country</td>
-                  <td>string</td>
-                  <td><span class="req-no">optional</span></td>
-                  <td>Defaults to <code>Nigeria</code></td>
-                </tr>
-                <tr>
-                  <td>state</td>
-                  <td>string</td>
-                  <td><span class="req-no">optional</span></td>
-                  <td>State / province</td>
-                </tr>
-                <tr>
-                  <td>city</td>
-                  <td>string</td>
-                  <td><span class="req-no">optional</span></td>
-                  <td>City of operation</td>
-                </tr>
-                <tr>
-                  <td>address</td>
-                  <td>string</td>
-                  <td><span class="req-no">optional</span></td>
-                  <td>Registered business address</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="code-card">
-            <div class="code-tabs">
-              <div class="code-tab active">cURL</div>
-              <div class="code-tab ">Node.js</div>
-            </div>
-            <div class="code-body">
-              <div class="code-panel active"><button class="copy-btn">copy</button>
-                <pre>curl -X POST https://partner-api.billpadi.com/api/v1/partner/auth/register \
-  -H "Content-Type: application/json" \
-  -d '{
-    "firstname": "Ada",
-    "lastname": "Obi",
-    "email": "ada@merchro.com",
-    "password": "StrongPass1!",
-    "phone": "+2348012345678",
-    "companyName": "Merchro Ltd",
-    "contactPerson": "Ada Obi",
-    "country": "Nigeria",
-    "state": "Lagos",
-    "city": "Ikeja",
-    "address": "12 Commercial Avenue"
-  }'</pre>
-              </div>
-              <div class="code-panel "><button class="copy-btn">copy</button>
-                <pre>const res = await fetch("https://partner-api.billpadi.com/api/v1/partner/auth/register", {
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({
-    firstname: "Ada",
-    lastname: "Obi",
-    email: "ada@merchro.com",
-    password: "StrongPass1!",
-    phone: "+2348012345678",
-    companyName: "Merchro Ltd",
-    contactPerson: "Ada Obi",
-    country: "Nigeria",
-    state: "Lagos",
-    city: "Ikeja",
-    address: "12 Commercial Avenue"
-  }),
-});
-const data = await res.json();</pre>
-              </div>
-            </div>
-            <div class="response-tag"><span class="chip"></span>Example response &mdash; 201 Created</div>
-            <div class="code-body">
-              <div class="code-panel active" style="display:block;border-top:1px dashed #24302A;"><button
-                  class="copy-btn">copy</button>
-                <pre>{
-  "success": true,
-  "message": "Registration successful. Your account is active and API access is available immediately.",
-  "data": {
-    "id": "665f1c2a9e1b2c0012a4e9f1",
-    "firstname": "Ada",
-    "lastname": "Obi",
-    "email": "ada@merchro.com",
-    "companyName": "Merchro Ltd",
-    "status": "active"
-  },
-  "timestamp": "2026-07-10T09:12:41.000Z",
-  "path": "/api/v1/partner/auth/register"
-}</pre>
-              </div>
-            </div>
+          <div class="callout callout-info">
+            <p><strong>Invite-only access:</strong> Self-registration is not available. Contact the Billpadi team to
+              apply for partner access. After approval, your account will be set up and you will be notified with
+              next steps.</p>
           </div>
 
           <h2 id="step-2-scopes">Step 2 &mdash; Check your API scopes &amp; KYC Tier Level</h2>
-          <p>There is <strong>no approval waiting period</strong> &mdash; your partner account is active immediately. In
-            Billpadi, what your account has access to is based on your verified KYC Tier level and submitted compliance
-            documents. To check what you currently have access to or see what is required to unlock additional services,
-            visit your dashboard at <a href="https://billpadi.com" target="_blank"><strong>billpadi.com</strong></a>
+          <p>Once your account is active, what you have access to is based on your verified KYC Tier level and
+            submitted compliance documents. To check what you currently have access to or see what is required to
+            unlock additional services, visit your dashboard at <a href="https://billpadi.com"
+            target="_blank"><strong>billpadi.com</strong></a>
             under <strong>Settings &rarr; Developer &amp; API</strong> (API Settings). You can also inspect them
             programmatically via <code>GET /partner/scopes</code>.</p>
           <p>Below are the baseline tier guidelines:</p>

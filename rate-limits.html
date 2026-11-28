@@ -76,7 +76,6 @@
   <li><strong>Healthy requests pass freely</strong>: When your requests return <code>success: true</code>, the failure attempt counter is instantly reset to 0.</li>
   <li><strong>Consecutive failures trip the breaker</strong>: If your system emits <strong>30 failed requests</strong> (e.g. 400 Bad Request, missing parameters, invalid accounts) on a specific route within a 60-second sliding window, the circuit breaker trips.</li>
   <li><strong>Lockout period</strong>: Once tripped, that route is locked out for 60 seconds for your key and IP, returning <code>429 Too Many Requests</code>.</li>
-  <li><strong>Auth bypass</strong>: Unauthenticated requests (401) and unprocessable entities (422) do not increment the failure circuit breaker.</li>
 </ul>
 
 <h2 id="route-groups">Protected route groups</h2>

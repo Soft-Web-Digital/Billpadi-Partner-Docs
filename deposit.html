@@ -91,7 +91,7 @@
   <div class="badges"><span class="badge req-sig">Signature required</span></div>
 </div>
 
-<div class="table-wrap"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>amount</td><td>number</td><td><span class="req-yes">required</span></td><td>Deposit amount in NGN (positive number)</td></tr><tr><td>method</td><td>string</td><td><span class="req-no">optional</span></td><td><code>bank_transfer</code> (default) or <code>card</code></td></tr><tr><td>provider</td><td>string</td><td><span class="req-no">optional</span></td><td>Optional override (e.g. <code>saveHaven</code>, <code>monnify</code>, <code>flutterwave</code>). Omit to use the active default provider.</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td>amount</td><td>number</td><td><span class="req-yes">required</span></td><td>Deposit amount in NGN (positive number)</td></tr><tr><td>method</td><td>string</td><td><span class="req-no">optional</span></td><td><code>bank_transfer</code> (default) or <code>card</code></td></tr><tr><td>provider</td><td>string</td><td><span class="req-no">optional</span></td><td>Optional payment provider override. Omit to use the active default provider.</td></tr></tbody></table></div>
 
 <div class="code-card"><div class="code-tabs"><div class="code-tab active">cURL</div><div class="code-tab ">Node.js</div></div><div class="code-body"><div class="code-panel active"><button class="copy-btn">copy</button><pre>curl -X POST https://partner-api.billpadi.com/api/v1/partner/deposit/fund \
   -H "Content-Type: application/json" \
